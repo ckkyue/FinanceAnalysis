@@ -315,7 +315,7 @@ def get_df(stock, end_date, interval="1d", max_period=False, adj=False, redownlo
                             "auto_adjust": False
                         }
                         if max_period:
-                            df = yf.download(stock, **params)
+                            df = yf.download(stock, period="max", **params)
                         else:
                             df = yf.download(stock, start=csv_date, end=end_date, interval=interval, **params)
 
@@ -512,8 +512,8 @@ def get_excel_filename(end_date, index_name, index_dict, period, RS, all_stocks,
     # Get the infix for file naming
     infix = get_infix(index_name, index_dict, all_stocks)
 
-    # Format the end date to "MM-DD-YY"
-    end_date_fmt = dt.datetime.strptime(end_date, "%Y-%m-%d").strftime("%m-%d-%y")
+    # Format the end date to "YYYY-MM-DD"
+    end_date_fmt = dt.datetime.strptime(end_date, "%Y-%m-%d").strftime("%Y-%m-%d")
 
     # Define the folder path for results
     folder_path = os.path.join(result_folder, end_date_fmt)

@@ -55,3 +55,9 @@ Price\ data/*.csv
 *.json
 /pyfinviz/
 /Plan/
+
+# Hermes interface
+interface.md
+
+# Coding style guide
+code_style_guide.md

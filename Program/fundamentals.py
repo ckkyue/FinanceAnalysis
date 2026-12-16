@@ -33,7 +33,7 @@ def scrape(url, retry=0, max_retry=10, **kwargs):
     session.headers.update(
         {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36",
          "Accept-Language": "en-US,en;q=0.9",
-         "Referer": "https://github.com/ckkyue?tab=repositories",
+         "Referer": "https://github.com/ckkyue",
          "Cache-Control": "no-cache",
          "DNT": "1",
          }

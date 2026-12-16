@@ -1,0 +1,2 @@
+from core.fundamentals.provider import FundamentalsProvider
+from core.fundamentals.macrotrends import MacrotrendsProvider
