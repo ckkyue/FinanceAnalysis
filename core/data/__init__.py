@@ -1,0 +1,1 @@
+from core.data.factory import build_price_provider

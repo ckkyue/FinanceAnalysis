@@ -63,7 +63,6 @@ interface.md
 code_style_guide.md
 
 # Local-only working directories and caches
-/core/
 /eMPF/
 /Result/
 /Price data/parquet/
