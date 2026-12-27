@@ -1,0 +1,123 @@
+Ticker,Name,Sector,Focus,First Date,Last Date,Trading Days,Years,Status
+XLE,Energy Select Sector SPDR,Energy,Broad sector,1998-12-22,2026-12-24,7045,28.0,OK
+IYE,iShares U.S. Energy,Energy,Broad sector,2000-06-16,2026-12-24,6671,26.5,OK
+OIH,VanEck Oil Services,Energy,Oil & gas equipment & services,2001-02-26,2026-12-24,6497,25.8,OK
+PXE,Invesco Energy Exploration & Production,Energy,Oil & gas E&P,2005-10-26,2026-12-24,5324,21.2,OK
+PXJ,Invesco Oil & Gas Services,Energy,Oil & gas equipment & services,2005-10-26,2026-12-24,5324,21.2,OK
+IEO,iShares U.S. Oil & Gas Exploration & Production,Energy,Oil & gas E&P,2006-05-05,2026-12-24,5193,20.6,OK
+IEZ,iShares U.S. Oil Equipment & Services,Energy,Oil & gas equipment & services,2006-05-05,2026-12-24,5193,20.6,OK
+XES,SPDR S&P Oil & Gas Equipment & Services,Energy,Oil & gas equipment & services,2006-06-22,2026-12-24,5160,20.5,OK
+XOP,SPDR S&P Oil & Gas Exploration & Production,Energy,Oil & gas E&P,2006-06-22,2026-12-24,5160,20.5,OK
+FXN,First Trust Energy AlphaDEX,Energy,Broad sector,2007-05-10,2026-12-24,4939,19.6,OK
+FCG,First Trust Natural Gas,Energy,Natural gas,2007-05-11,2026-12-24,4938,19.6,OK
+PSCE,Invesco S&P SmallCap Energy,Energy,Small-cap energy,2010-04-07,2026-12-24,4207,16.7,OK
+CRAK,VanEck Oil Refiners,Energy,Oil refiners,2015-08-20,2026-12-24,2854,11.3,OK
+XLB,Materials Select Sector SPDR,Materials,Broad sector,1998-12-22,2026-12-24,7045,28.0,OK
+IYM,iShares U.S. Basic Materials,Materials,Broad sector,2000-06-20,2026-12-24,6669,26.5,OK
+GDX,VanEck Gold Miners,Materials,Gold miners,2006-05-22,2026-12-24,5182,20.6,OK
+XME,SPDR S&P Metals & Mining,Materials,Metals & mining,2006-06-22,2026-12-24,5160,20.5,OK
+PYZ,Invesco DWA Basic Materials Momentum,Materials,Broad sector,2006-10-12,2026-12-24,5082,20.2,OK
+WOOD,iShares Global Timber & Forestry,Materials,Timber & forestry,2008-06-25,2026-12-24,4655,18.5,OK
+GDXJ,VanEck Junior Gold Miners,Materials,Junior gold miners,2009-11-11,2026-12-24,4306,17.1,OK
+PSCM,Invesco S&P SmallCap Materials,Materials,Small-cap materials,2010-04-07,2026-12-24,4207,16.7,OK
+PICK,iShares MSCI Global Metals & Mining Producers,Materials,Metals & mining,2012-02-02,2026-12-24,3746,14.9,OK
+RING,iShares MSCI Global Gold Miners,Materials,Gold miners,2012-02-02,2026-12-24,3746,14.9,OK
+SLVP,iShares MSCI Global Silver & Metals Miners,Materials,Silver miners,2012-02-02,2026-12-24,3746,14.9,OK
+VEGI,iShares MSCI Agriculture Producers,Materials,Agriculture producers,2012-02-02,2026-12-24,3746,14.9,OK
+ICOP,iShares Copper & Metals Mining,Materials,Copper miners,2023-06-26,2026-12-24,880,3.5,OK
+ILIT,iShares Lithium Miners & Producers,Materials,Lithium miners,2023-06-26,2026-12-24,880,3.5,OK
+XLI,Industrial Select Sector SPDR,Industrials,Broad sector,1998-12-22,2026-12-24,7045,28.0,OK
+IYJ,iShares U.S. Industrials,Industrials,Broad sector,2000-07-14,2026-12-24,6652,26.4,OK
+IYT,iShares U.S. Transportation Average,Industrials,Transportation,2004-01-02,2026-12-24,5782,23.0,OK
+PKB,Invesco Building & Construction,Industrials,Building & construction,2005-10-26,2026-12-24,5324,21.2,OK
+PPA,Invesco Aerospace & Defense,Industrials,Aerospace & defense,2005-10-26,2026-12-24,5324,21.2,OK
+ITA,iShares U.S. Aerospace & Defense,Industrials,Aerospace & defense,2006-05-05,2026-12-24,5193,20.6,OK
+PRN,Invesco DWA Industrials Momentum,Industrials,Broad sector,2006-10-12,2026-12-24,5082,20.2,OK
+FXR,First Trust Industrials AlphaDEX,Industrials,Broad sector,2007-05-10,2026-12-24,4939,19.6,OK
+PSCI,Invesco S&P SmallCap Industrials,Industrials,Small-cap industrials,2010-04-07,2026-12-24,4207,16.7,OK
+XTN,SPDR S&P Transportation,Industrials,Transportation,2011-01-27,2026-12-24,4002,15.9,OK
+XAR,SPDR S&P Aerospace & Defense,Industrials,Aerospace & defense,2011-09-29,2026-12-24,3832,15.2,OK
+AIRR,First Trust RBA American Industrial Renaissance,Industrials,Industrial renaissance,2014-03-11,2026-12-24,3219,12.8,OK
+XLY,Consumer Discretionary Select Sector SPDR,Consumer Discretionary,Broad sector,1998-12-22,2026-12-24,7045,28.0,OK
+IYC,iShares U.S. Consumer Discretionary,Consumer Discretionary,Broad sector,2000-06-28,2026-12-24,6663,26.5,OK
+XHB,SPDR S&P Homebuilders,Consumer Discretionary,Homebuilders,2006-02-06,2026-12-24,5255,20.9,OK
+ITB,iShares U.S. Home Construction,Consumer Discretionary,Home construction,2006-05-05,2026-12-24,5193,20.6,OK
+XRT,SPDR S&P Retail,Consumer Discretionary,Retail,2006-06-22,2026-12-24,5160,20.5,OK
+PEZ,Invesco DWA Consumer Cyclicals Momentum,Consumer Discretionary,Broad sector,2006-10-12,2026-12-24,5082,20.2,OK
+FXD,First Trust Consumer Discretionary AlphaDEX,Consumer Discretionary,Broad sector,2007-05-10,2026-12-24,4939,19.6,OK
+PSCD,Invesco S&P SmallCap Consumer Discretionary,Consumer Discretionary,Small-cap discretionary,2010-04-07,2026-12-24,4207,16.7,OK
+XLP,Consumer Staples Select Sector SPDR,Consumer Staples,Broad sector,1998-12-22,2026-12-24,7045,28.0,OK
+IYK,iShares U.S. Consumer Staples,Consumer Staples,Broad sector,2000-06-16,2026-12-24,6671,26.5,OK
+PBJ,Invesco Food & Beverage,Consumer Staples,Food & beverage,2005-06-23,2026-12-24,5411,21.5,OK
+PSL,Invesco DWA Consumer Staples Momentum,Consumer Staples,Broad sector,2006-10-12,2026-12-24,5082,20.2,OK
+FXG,First Trust Consumer Staples AlphaDEX,Consumer Staples,Broad sector,2007-05-10,2026-12-24,4939,19.6,OK
+PSCC,Invesco S&P SmallCap Consumer Staples,Consumer Staples,Small-cap staples,2010-04-07,2026-12-24,4207,16.7,OK
+XLV,Health Care Select Sector SPDR,Health Care,Broad sector,1998-12-22,2026-12-24,7045,28.0,OK
+BBH,VanEck Biotech,Health Care,Biotech,1999-11-23,2026-12-24,6813,27.1,OK
+PPH,VanEck Pharmaceutical,Health Care,Pharmaceuticals,2000-02-01,2026-12-24,6766,26.9,OK
+IYH,iShares U.S. Healthcare,Health Care,Broad sector,2000-06-16,2026-12-24,6671,26.5,OK
+IBB,iShares Biotechnology,Health Care,Biotech,2001-02-12,2026-12-24,6506,25.9,OK
+PBE,Invesco Biotechnology & Genome,Health Care,Biotech,2005-06-23,2026-12-24,5411,21.5,OK
+PJP,Invesco Pharmaceuticals,Health Care,Pharmaceuticals,2005-06-23,2026-12-24,5411,21.5,OK
+XBI,SPDR S&P Biotech,Health Care,Biotech,2006-02-06,2026-12-24,5255,20.9,OK
+IHE,iShares U.S. Pharmaceuticals,Health Care,Pharmaceuticals,2006-05-05,2026-12-24,5193,20.6,OK
+IHF,iShares U.S. Healthcare Providers,Health Care,Healthcare providers,2006-05-05,2026-12-24,5193,20.6,OK
+IHI,iShares U.S. Medical Devices,Health Care,Medical devices,2006-05-05,2026-12-24,5193,20.6,OK
+XPH,SPDR S&P Pharmaceuticals,Health Care,Pharmaceuticals,2006-06-22,2026-12-24,5160,20.5,OK
+FBT,First Trust NYSE Arca Biotechnology,Health Care,Biotech,2006-06-23,2026-12-24,5159,20.5,OK
+PTH,Invesco DWA Healthcare Momentum,Health Care,Broad sector,2006-10-12,2026-12-24,5082,20.2,OK
+FXH,First Trust Health Care AlphaDEX,Health Care,Broad sector,2007-05-10,2026-12-24,4939,19.6,OK
+PSCH,Invesco S&P SmallCap Health Care,Health Care,Small-cap health care,2010-04-07,2026-12-24,4207,16.7,OK
+XHE,SPDR S&P Health Care Equipment,Health Care,Health care equipment,2011-01-27,2026-12-24,4002,15.9,OK
+XHS,SPDR S&P Health Care Services,Health Care,Health care services,2011-09-29,2026-12-24,3832,15.2,OK
+XLF,Financial Select Sector SPDR,Financials,Broad sector,1998-12-22,2026-12-24,7045,28.0,OK
+IYF,iShares U.S. Financials,Financials,Broad sector,2000-05-26,2026-12-24,6685,26.6,OK
+IYG,iShares U.S. Financial Services,Financials,Financial services,2000-06-21,2026-12-24,6668,26.5,OK
+KBE,SPDR S&P Bank,Financials,Banks,2005-11-15,2026-12-24,5310,21.1,OK
+KCE,SPDR S&P Capital Markets,Financials,Capital markets,2005-11-15,2026-12-24,5310,21.1,OK
+KIE,SPDR S&P Insurance,Financials,Insurance,2005-11-15,2026-12-24,5310,21.1,OK
+IAI,iShares U.S. Broker-Dealers & Securities Exchanges,Financials,Brokers & exchanges,2006-05-05,2026-12-24,5193,20.6,OK
+IAK,iShares U.S. Insurance,Financials,Insurance,2006-05-05,2026-12-24,5193,20.6,OK
+IAT,iShares U.S. Regional Banks,Financials,Regional banks,2006-05-05,2026-12-24,5193,20.6,OK
+KRE,SPDR S&P Regional Banking,Financials,Regional banks,2006-06-22,2026-12-24,5160,20.5,OK
+PFI,Invesco DWA Financial Momentum,Financials,Broad sector,2006-10-12,2026-12-24,5082,20.2,OK
+FXO,First Trust Financials AlphaDEX,Financials,Broad sector,2007-05-10,2026-12-24,4939,19.6,OK
+QABA,First Trust NASDAQ ABA Community Bank,Financials,Community banks,2009-07-01,2026-12-24,4399,17.5,OK
+PSCF,Invesco S&P SmallCap Financials,Financials,Small-cap financials,2010-04-07,2026-12-24,4207,16.7,OK
+KBWP,Invesco KBW Property & Casualty Insurance,Financials,P&C insurance,2010-12-22,2026-12-24,4026,16.0,OK
+KBWB,Invesco KBW Bank,Financials,Banks,2011-11-01,2026-12-24,3809,15.1,OK
+KBWR,Invesco KBW Regional Banking,Financials,Regional banks,,,0,,MISSING
+XLK,Technology Select Sector SPDR,Technology,Broad sector,1998-12-22,2026-12-24,7045,28.0,OK
+IYW,iShares U.S. Technology,Technology,Broad sector,2000-05-19,2026-12-24,6690,26.6,OK
+SMH,VanEck Semiconductor,Technology,Semiconductors,2000-06-05,2026-12-24,6680,26.6,OK
+XNTK,SPDR NYSE Technology,Technology,Broad sector,2000-10-02,2026-12-24,6597,26.2,OK
+SOXX,iShares Semiconductor,Technology,Semiconductors,2001-07-13,2026-12-24,6401,25.4,OK
+IGV,iShares Expanded Tech-Software Sector,Technology,Software,2001-07-17,2026-12-24,6399,25.4,OK
+PSI,Invesco Semiconductors,Technology,Semiconductors,2005-06-23,2026-12-24,5411,21.5,OK
+XSD,SPDR S&P Semiconductor,Technology,Semiconductors,2006-02-06,2026-12-24,5255,20.9,OK
+PTF,Invesco DWA Technology Momentum,Technology,Broad sector,2006-10-12,2026-12-24,5082,20.2,OK
+PSCT,Invesco S&P SmallCap Information Technology,Technology,Small-cap technology,2010-04-07,2026-12-24,4207,16.7,OK
+SKYY,First Trust Cloud Computing,Technology,Cloud computing,2011-07-06,2026-12-24,3892,15.5,OK
+XSW,SPDR S&P Software & Services,Technology,Software,2011-09-29,2026-12-24,3832,15.2,OK
+HACK,Amplify Cybersecurity,Technology,Cybersecurity,2014-11-12,2026-12-24,3047,12.1,OK
+CIBR,First Trust NASDAQ Cybersecurity,Technology,Cybersecurity,2015-07-07,2026-12-24,2886,11.5,OK
+XITK,SPDR FactSet Innovative Technology,Technology,Broad sector,2016-01-14,2026-12-24,2753,10.9,OK
+IGN,iShares North American Tech-Multimedia Networking,Technology,Networking,,,0,,MISSING
+IYZ,iShares U.S. Telecommunications,Communication Services,Telecom,2000-05-26,2026-12-24,6685,26.6,OK
+IXP,iShares Global Comm Services,Communication Services,Global comm services,2001-11-26,2026-12-24,6311,25.1,OK
+XTL,SPDR S&P Telecom,Communication Services,Telecom,2011-01-27,2026-12-24,4002,15.9,OK
+XLC,Communication Services Select Sector SPDR,Communication Services,Broad sector,2018-06-19,2026-12-24,2142,8.5,OK
+XLU,Utilities Select Sector SPDR,Utilities,Broad sector,1998-12-22,2026-12-24,7045,28.0,OK
+IDU,iShares U.S. Utilities,Utilities,Broad sector,2000-06-20,2026-12-24,6669,26.5,OK
+PUI,Invesco DWA Utilities Momentum,Utilities,Broad sector,2005-10-26,2026-12-24,5324,21.2,OK
+FXU,First Trust Utilities AlphaDEX,Utilities,Broad sector,2007-05-10,2026-12-24,4939,19.6,OK
+PSCU,Invesco S&P SmallCap Utilities & Communication Services,Utilities,Small-cap utilities,2010-04-07,2026-12-24,4207,16.7,OK
+IYR,iShares U.S. Real Estate,Real Estate,Broad sector,2000-06-19,2026-12-24,6670,26.5,OK
+ICF,iShares Cohen & Steers REIT,Real Estate,REITs,2001-02-02,2026-12-24,6512,25.9,OK
+RWR,SPDR Dow Jones REIT,Real Estate,REITs,2001-08-27,2026-12-24,6370,25.3,OK
+REM,iShares Mortgage Real Estate,Real Estate,Mortgage REITs,2007-05-04,2026-12-24,4943,19.6,OK
+REZ,iShares Residential Real Estate,Real Estate,Residential REITs,2007-05-04,2026-12-24,4943,19.6,OK
+USRT,iShares Core U.S. REIT,Real Estate,REITs,2007-05-04,2026-12-24,4943,19.6,OK
+PSR,Invesco Active U.S. Real Estate,Real Estate,Broad sector,2008-11-21,2026-12-24,4550,18.1,OK
+KBWY,Invesco KBW Premium Yield Equity REIT,Real Estate,Income REITs,2010-12-02,2026-12-24,4040,16.1,OK
+XLRE,Real Estate Select Sector SPDR,Real Estate,Broad sector,2015-10-08,2026-12-24,2820,11.2,OK

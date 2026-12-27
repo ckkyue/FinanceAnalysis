@@ -1,0 +1,6 @@
+Strategy,Target_Vol,Estimator,CAGR (%),Ann Vol (%),Sharpe,Sortino,MDD (%),Calmar,Turnover (%/yr),Avg Exposure (%),Min Exposure (%),Max Exposure (%)
+Vol target 10% (EWMA λ=0.94),0.1,EWMA 0.94,7.11,10.63,0.417,0.553,-30.4,0.146,127.66,73.17,12.94,100.0
+Vol target 15% (EWMA λ=0.94),0.15,EWMA 0.94,8.23,13.65,0.428,0.57,-43.1,0.136,73.81,89.08,19.41,100.0
+Vol target 20% (EWMA λ=0.94),0.2,EWMA 0.94,8.67,15.31,0.424,0.56,-48.93,0.133,41.7,95.37,25.88,100.0
+Vol target 25% (EWMA λ=0.94),0.25,EWMA 0.94,8.96,16.13,0.427,0.561,-48.48,0.142,20.52,97.71,32.35,100.0
+Buy & hold ^GSPC,,buy-and-hold,9.03,17.86,0.406,0.518,-56.78,0.128,0.0,100.0,100.0,100.0

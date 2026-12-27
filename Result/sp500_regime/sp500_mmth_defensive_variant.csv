@@ -1,0 +1,8 @@
+Strategy,CAGR (%),Ann Vol (%),Sharpe,Sortino,MDD (%),Calmar,Turnover (%/yr),Avg Exposure (%),Below Signal Months (%),Regime Switches,Oversold Buys,Oversold Days,Protect Sales,Max Protected (%)
+"S&P 500 MMTH 50/100 (same window, no oversold)",12.34,11.94,0.784,1.004,-21.18,0.442,114.5,82.51,34.97,34,,,,
+S&P 500 MMTH 50/100 + MMFI protected oversold,12.79,12.28,0.797,1.02,-23.06,0.425,122.28,83.27,34.97,34,6.0,32.0,5.0,20.45
+"Defensive variant: 50% USMV when MMTH<50, else 100% SPY (no oversold)",11.43,11.26,0.751,0.941,-21.47,0.394,226.89,82.63,34.97,34,0.0,0.0,0.0,0.0
+Defensive variant + MMFI protected oversold (buy SPY),11.88,11.58,0.769,0.96,-23.39,0.381,234.84,83.27,34.97,34,6.0,32.0,5.0,21.1
+Defensive variant + MMFI protected oversold (buy USMV),11.68,11.55,0.755,0.942,-23.73,0.367,234.71,83.26,34.97,34,6.0,32.0,5.0,20.1
+Buy & hold SPY,14.65,16.78,0.72,0.893,-33.72,0.358,0.0,100.0,,0,,,,
+Buy & hold USMV,11.78,13.37,0.676,0.822,-33.1,0.273,0.0,100.0,,0,,,,

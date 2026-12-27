@@ -1,0 +1,7 @@
+Portfolio / Asset,CAGR (%),Ann Vol (%),Sharpe,Sortino,MDD (%),Calmar,Turnover (%/yr)
+Tier A+B top-5 HRP,13.29,18.5,0.606,0.774,-34.75,0.322,501.84
+Tier A+B top-5 HRP + 20% EWMA vol target,12.09,16.6,0.591,0.775,-25.71,0.381,507.56
+Tier A+B+GLD/TLT top-5 HRP,12.14,16.43,0.597,0.765,-22.48,0.437,513.07
+Tier A+B+GLD/TLT top-5 HRP + 20% EWMA vol target,11.23,15.76,0.564,0.721,-27.08,0.328,519.01
+^GSPC (S&P 500),9.74,19.83,0.417,0.506,-48.82,0.169,0.0
+EW 40 universe (monthly),12.31,18.02,0.569,0.715,-40.43,0.254,0.0

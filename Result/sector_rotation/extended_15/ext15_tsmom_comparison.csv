@@ -1,0 +1,10 @@
+Strategy,Mode,Residual,Vol_Target,Avg_Active_Assets,CAGR (%),Ann Vol (%),Sharpe,Sortino,MDD (%),Calmar,Turnover (%/yr),Avg Exposure (%),Min Exposure (%),Max Exposure (%)
+TSMOM EW (cash residual),ew,cash,0.0,11.38,8.32,11.11,0.506,0.59,-26.7,0.21,133.46,75.87,13.33,100.0
+TSMOM EW + TLT residual,ew,tlt,0.0,11.38,8.33,11.9,0.48,0.596,-25.92,0.22,126.94,100.0,100.0,100.0
+TSMOM EW renormalised,ew_renorm,cash,0.0,11.38,10.18,13.96,0.55,0.679,-28.5,0.269,181.4,100.0,100.0,100.0
+TSMOM inverse-vol (cash residual),invvol,cash,0.0,11.38,8.26,10.5,0.523,0.613,-25.49,0.215,153.6,77.35,10.69,100.0
+TSMOM inverse-vol + TLT residual,invvol,tlt,0.0,11.38,8.32,11.33,0.498,0.621,-25.61,0.22,142.72,100.0,100.0,100.0
+TSMOM EW + 20% vol target,ew,cash,0.2,11.38,8.1,10.69,0.502,0.588,-25.28,0.212,135.55,75.22,13.33,100.0
+EW 15 (no momentum),all_ew,cash,0.0,11.38,11.2,13.98,0.615,0.766,-30.46,0.282,16.38,100.0,100.0,100.0
+Cross-sectional inv-vol top2,cross_sectional_top2,cash,0.0,2.0,11.42,15.98,0.569,0.753,-21.63,0.42,446.97,100.0,100.0,100.0
+^GSPC,,,,,12.25,17.23,0.583,0.724,-33.92,0.296,0.0,,,

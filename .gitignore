@@ -1,8 +1,17 @@
-# OS
+# ============================================================
+# OS / editor
+# ============================================================
 .DS_Store
 Thumbs.db
+.vscode/
+.idea/
+*.code-workspace
+*.swp
+*.swo
 
-# Python
+# ============================================================
+# Python / virtualenv / packaging
+# ============================================================
 __pycache__/
 *.py[cod]
 *$py.class
@@ -21,48 +30,65 @@ dist/
 .coverage
 htmlcov/
 
+# ============================================================
 # Jupyter
+# ============================================================
 .ipynb_checkpoints/
 *-checkpoint.ipynb
 .jupyter/
 
-# Logs & Temporary Files
+# ============================================================
+# Logs / temporary files
+# ============================================================
 *.log
 *.tmp
 pip-log.txt
 pip-delete-this-directory.txt
 
-# IDE
-.vscode/
-.idea/
-*.code-workspace
-*.swp
-*.swo
-
+# ============================================================
 # Secrets
+# ============================================================
 .env
 .env.local
 
-# Media
+# ============================================================
+# Local-only OOP refactor (not part of this repo snapshot)
+# ============================================================
+/core/
+/tests/
+/pyproject.toml
+
+# ============================================================
+# Local data / large generated results
+# Kept locally but intentionally absent on GitHub.
+# ============================================================
+/Price data/
+/Fundamentals/
+/Backtest/
+/Result/stock_screening/
+/Result/backtest_stock_screening/
+/Program/notebooks/cache/
+
+# ============================================================
+# Local notes / working files
+# ============================================================
+/Plan/
+/pyfinviz/
+/interface.md
+/code_style_guide.md
+
+# ============================================================
+# Generated caches / data files
+# ============================================================
+*.pkl
+*.json
+
+# ============================================================
+# Images
+# Ignore images generally, but allow Result figures referenced by markdown.
+# ============================================================
 *.png
 *.jpg
 *.jpeg
 *.gif
-
-# Data
-Fundamentals/*.csv
-Price\ data/*.csv
-*.json
-/pyfinviz/
-/Plan/
-
-# Hermes interface
-interface.md
-
-# Coding style guide
-code_style_guide.md
-
-# Local-only working directories and caches
-/eMPF/
-/Result/
-/Price data/parquet/
+!/Result/**/*.png
