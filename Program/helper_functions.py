@@ -315,7 +315,7 @@ def get_df(stock, end_date, interval="1d", max_period=False, adj=False, redownlo
                             "auto_adjust": False
                         }
                         if max_period:
-                            df = yf.download(stock, **params)
+                            df = yf.download(stock, period="max", **params)
                         else:
                             df = yf.download(stock, start=csv_date, end=end_date, interval=interval, **params)
 
@@ -492,7 +492,7 @@ def get_volume5m_data(df, date, sma_period=50):
         "sma_hours": sma_hours,
     }
 
-def get_excel_filename(end_date, index_name, index_dict, period, RS, all_stocks, result_folder="Result"):
+def get_excel_filename(end_date, index_name, index_dict, period, RS, all_stocks, result_folder="Result/stock_screening"):
     """
     Generate the filename for an Excel file based on the provided parameters.
 
@@ -503,7 +503,7 @@ def get_excel_filename(end_date, index_name, index_dict, period, RS, all_stocks,
     - period (str): The period label to be included in the file name.
     - RS (float): The relative strength threshold to filter stocks.
     - all_stocks (bool): Flag indicating whether to include all stocks from the market. When True, all eligible stocks are included; otherwise, only a subset is used.
-    - result_folder (str): The directory where the resulting Excel file will be saved. Default is "Result".
+    - result_folder (str): The directory where the resulting Excel file will be saved. Default is "Result/stock_screening".
 
     Returns:
     - str: The complete Excel filename including the path.
@@ -512,11 +512,12 @@ def get_excel_filename(end_date, index_name, index_dict, period, RS, all_stocks,
     # Get the infix for file naming
     infix = get_infix(index_name, index_dict, all_stocks)
 
-    # Format the end date to "MM-DD-YY"
-    end_date_fmt = dt.datetime.strptime(end_date, "%Y-%m-%d").strftime("%m-%d-%y")
+    # Format the end date to "YYYY-MM-DD"
+    end_date_fmt = dt.datetime.strptime(end_date, "%Y-%m-%d").strftime("%Y-%m-%d")
 
     # Define the folder path for results
     folder_path = os.path.join(result_folder, end_date_fmt)
+    os.makedirs(folder_path, exist_ok=True)
 
     # Construct the Excel filename
     excel_filename = os.path.join(folder_path, f"{infix}stock_{end_date_fmt}period{period}RS{RS}.xlsx")
@@ -550,12 +551,12 @@ def merge_stocks(stocks, dfs):
 
 def sp500_bloomberg_to_csv():
     # Define the filename to save the output CSV
-    bloomberg_file = "Program/sp_500_historical_components_bloomberg.csv"
+    bloomberg_file = "Constituents data/sp_500_historical_components_bloomberg.csv"
 
     # Check if the file already exists
     if not os.path.exists(bloomberg_file):
         # Define the input Excel file path
-        excel_file = "Program/sp_500_historical_components_bloomberg.xlsx"
+        excel_file = "Constituents data/sp_500_historical_components_bloomberg.xlsx"
 
         # Read the Excel file
         excel_data = pd.read_excel(excel_file, sheet_name=None) # Read all sheets into a dictionary

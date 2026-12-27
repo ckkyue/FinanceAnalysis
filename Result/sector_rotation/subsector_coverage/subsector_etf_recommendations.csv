@@ -1,0 +1,65 @@
+Tier,Ticker,Name,Sector,Subgroup,First Date,Years
+A - Sector core (earliest per sector),IYZ,iShares U.S. Telecommunications,Communication Services,Telecom,2000-05-26,26.6
+A - Sector core (earliest per sector),XLY,Consumer Discretionary Select Sector SPDR,Consumer Discretionary,Broad sector,1998-12-22,28.0
+A - Sector core (earliest per sector),XLP,Consumer Staples Select Sector SPDR,Consumer Staples,Broad sector,1998-12-22,28.0
+A - Sector core (earliest per sector),XLE,Energy Select Sector SPDR,Energy,Broad sector,1998-12-22,28.0
+A - Sector core (earliest per sector),XLF,Financial Select Sector SPDR,Financials,Broad sector,1998-12-22,28.0
+A - Sector core (earliest per sector),XLV,Health Care Select Sector SPDR,Health Care,Broad sector,1998-12-22,28.0
+A - Sector core (earliest per sector),XLI,Industrial Select Sector SPDR,Industrials,Broad sector,1998-12-22,28.0
+A - Sector core (earliest per sector),XLB,Materials Select Sector SPDR,Materials,Broad sector,1998-12-22,28.0
+A - Sector core (earliest per sector),IYR,iShares U.S. Real Estate,Real Estate,Broad sector,2000-06-19,26.5
+A - Sector core (earliest per sector),XLK,Technology Select Sector SPDR,Technology,Broad sector,1998-12-22,28.0
+A - Sector core (earliest per sector),XLU,Utilities Select Sector SPDR,Utilities,Broad sector,1998-12-22,28.0
+B - Old industry/sub-industry core,IYZ,iShares U.S. Telecommunications,Communication Services,Telecom,2000-05-26,26.6
+B - Old industry/sub-industry core,IXP,iShares Global Comm Services,Communication Services,Global comm services,2001-11-26,25.1
+B - Old industry/sub-industry core,XHB,SPDR S&P Homebuilders,Consumer Discretionary,Homebuilders,2006-02-06,20.9
+B - Old industry/sub-industry core,ITB,iShares U.S. Home Construction,Consumer Discretionary,Home construction,2006-05-05,20.6
+B - Old industry/sub-industry core,XRT,SPDR S&P Retail,Consumer Discretionary,Retail,2006-06-22,20.5
+B - Old industry/sub-industry core,PBJ,Invesco Food & Beverage,Consumer Staples,Food & beverage,2005-06-23,21.5
+B - Old industry/sub-industry core,OIH,VanEck Oil Services,Energy,Oil & gas equipment & services,2001-02-26,25.8
+B - Old industry/sub-industry core,PXE,Invesco Energy Exploration & Production,Energy,Oil & gas E&P,2005-10-26,21.2
+B - Old industry/sub-industry core,FCG,First Trust Natural Gas,Energy,Natural gas,2007-05-11,19.6
+B - Old industry/sub-industry core,IYG,iShares U.S. Financial Services,Financials,Financial services,2000-06-21,26.5
+B - Old industry/sub-industry core,KBE,SPDR S&P Bank,Financials,Banks,2005-11-15,21.1
+B - Old industry/sub-industry core,KCE,SPDR S&P Capital Markets,Financials,Capital markets,2005-11-15,21.1
+B - Old industry/sub-industry core,KIE,SPDR S&P Insurance,Financials,Insurance,2005-11-15,21.1
+B - Old industry/sub-industry core,IAI,iShares U.S. Broker-Dealers & Securities Exchanges,Financials,Brokers & exchanges,2006-05-05,20.6
+B - Old industry/sub-industry core,IAT,iShares U.S. Regional Banks,Financials,Regional banks,2006-05-05,20.6
+B - Old industry/sub-industry core,BBH,VanEck Biotech,Health Care,Biotech,1999-11-23,27.1
+B - Old industry/sub-industry core,PPH,VanEck Pharmaceutical,Health Care,Pharmaceuticals,2000-02-01,26.9
+B - Old industry/sub-industry core,IHF,iShares U.S. Healthcare Providers,Health Care,Healthcare providers,2006-05-05,20.6
+B - Old industry/sub-industry core,IHI,iShares U.S. Medical Devices,Health Care,Medical devices,2006-05-05,20.6
+B - Old industry/sub-industry core,IYT,iShares U.S. Transportation Average,Industrials,Transportation,2004-01-02,23.0
+B - Old industry/sub-industry core,PKB,Invesco Building & Construction,Industrials,Building & construction,2005-10-26,21.2
+B - Old industry/sub-industry core,PPA,Invesco Aerospace & Defense,Industrials,Aerospace & defense,2005-10-26,21.2
+B - Old industry/sub-industry core,GDX,VanEck Gold Miners,Materials,Gold miners,2006-05-22,20.6
+B - Old industry/sub-industry core,XME,SPDR S&P Metals & Mining,Materials,Metals & mining,2006-06-22,20.5
+B - Old industry/sub-industry core,WOOD,iShares Global Timber & Forestry,Materials,Timber & forestry,2008-06-25,18.5
+B - Old industry/sub-industry core,ICF,iShares Cohen & Steers REIT,Real Estate,REITs,2001-02-02,25.9
+B - Old industry/sub-industry core,REM,iShares Mortgage Real Estate,Real Estate,Mortgage REITs,2007-05-04,19.6
+B - Old industry/sub-industry core,REZ,iShares Residential Real Estate,Real Estate,Residential REITs,2007-05-04,19.6
+B - Old industry/sub-industry core,SMH,VanEck Semiconductor,Technology,Semiconductors,2000-06-05,26.6
+B - Old industry/sub-industry core,IGV,iShares Expanded Tech-Software Sector,Technology,Software,2001-07-17,25.4
+C - Newer/finer sub-industry (extended),PSCD,Invesco S&P SmallCap Consumer Discretionary,Consumer Discretionary,Small-cap discretionary,2010-04-07,16.7
+C - Newer/finer sub-industry (extended),PSCC,Invesco S&P SmallCap Consumer Staples,Consumer Staples,Small-cap staples,2010-04-07,16.7
+C - Newer/finer sub-industry (extended),PSCE,Invesco S&P SmallCap Energy,Energy,Small-cap energy,2010-04-07,16.7
+C - Newer/finer sub-industry (extended),CRAK,VanEck Oil Refiners,Energy,Oil refiners,2015-08-20,11.3
+C - Newer/finer sub-industry (extended),QABA,First Trust NASDAQ ABA Community Bank,Financials,Community banks,2009-07-01,17.5
+C - Newer/finer sub-industry (extended),PSCF,Invesco S&P SmallCap Financials,Financials,Small-cap financials,2010-04-07,16.7
+C - Newer/finer sub-industry (extended),KBWP,Invesco KBW Property & Casualty Insurance,Financials,P&C insurance,2010-12-22,16.0
+C - Newer/finer sub-industry (extended),PSCH,Invesco S&P SmallCap Health Care,Health Care,Small-cap health care,2010-04-07,16.7
+C - Newer/finer sub-industry (extended),XHE,SPDR S&P Health Care Equipment,Health Care,Health care equipment,2011-01-27,15.9
+C - Newer/finer sub-industry (extended),XHS,SPDR S&P Health Care Services,Health Care,Health care services,2011-09-29,15.2
+C - Newer/finer sub-industry (extended),PSCI,Invesco S&P SmallCap Industrials,Industrials,Small-cap industrials,2010-04-07,16.7
+C - Newer/finer sub-industry (extended),AIRR,First Trust RBA American Industrial Renaissance,Industrials,Industrial renaissance,2014-03-11,12.8
+C - Newer/finer sub-industry (extended),GDXJ,VanEck Junior Gold Miners,Materials,Junior gold miners,2009-11-11,17.1
+C - Newer/finer sub-industry (extended),PSCM,Invesco S&P SmallCap Materials,Materials,Small-cap materials,2010-04-07,16.7
+C - Newer/finer sub-industry (extended),SLVP,iShares MSCI Global Silver & Metals Miners,Materials,Silver miners,2012-02-02,14.9
+C - Newer/finer sub-industry (extended),VEGI,iShares MSCI Agriculture Producers,Materials,Agriculture producers,2012-02-02,14.9
+C - Newer/finer sub-industry (extended),ICOP,iShares Copper & Metals Mining,Materials,Copper miners,2023-06-26,3.5
+C - Newer/finer sub-industry (extended),ILIT,iShares Lithium Miners & Producers,Materials,Lithium miners,2023-06-26,3.5
+C - Newer/finer sub-industry (extended),KBWY,Invesco KBW Premium Yield Equity REIT,Real Estate,Income REITs,2010-12-02,16.1
+C - Newer/finer sub-industry (extended),PSCT,Invesco S&P SmallCap Information Technology,Technology,Small-cap technology,2010-04-07,16.7
+C - Newer/finer sub-industry (extended),SKYY,First Trust Cloud Computing,Technology,Cloud computing,2011-07-06,15.5
+C - Newer/finer sub-industry (extended),HACK,Amplify Cybersecurity,Technology,Cybersecurity,2014-11-12,12.1
+C - Newer/finer sub-industry (extended),PSCU,Invesco S&P SmallCap Utilities & Communication Services,Utilities,Small-cap utilities,2010-04-07,16.7

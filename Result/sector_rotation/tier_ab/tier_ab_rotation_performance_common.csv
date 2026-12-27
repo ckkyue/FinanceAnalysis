@@ -1,0 +1,15 @@
+Portfolio / Asset,CAGR (%),Ann Vol (%),Sharpe,Sortino,MDD (%),Calmar,Turnover (%/yr)
+Tier A+B top-5 HRP,14.46,21.7,0.593,0.766,-34.75,0.371,501.84
+Tier A+B top-5 HRP + 20% EWMA vol target,11.37,18.97,0.505,0.671,-25.71,0.373,507.56
+Tier A+B+GLD/TLT top-5 HRP,12.0,18.77,0.538,0.707,-22.48,0.45,513.07
+Tier A+B+GLD/TLT top-5 HRP + 20% EWMA vol target,10.47,17.9,0.479,0.625,-27.08,0.316,519.01
+Prior 15-asset Base [monthly],12.21,17.77,0.569,0.784,-18.87,0.536,422.04
+Prior 15-asset Vol-target [monthly],11.0,16.97,0.524,0.712,-21.71,0.409,452.43
+Prior 15-asset MMTH filter [monthly],7.05,12.7,0.364,0.383,-20.36,0.227,479.04
+Prior 15-asset MMTH + vol-target [monthly],6.99,12.15,0.371,0.388,-19.61,0.23,486.49
+Prior 15-asset Base [quarterly],12.29,19.28,0.543,0.705,-26.67,0.392,243.07
+Prior 15-asset Vol-target [quarterly],11.29,17.95,0.519,0.664,-26.67,0.349,248.71
+Prior 15-asset MMTH filter [quarterly],7.02,14.58,0.333,0.306,-26.67,0.182,254.8
+Prior 15-asset MMTH + vol-target [quarterly],6.84,14.05,0.328,0.297,-26.67,0.173,242.03
+EW 40 universe (monthly),12.5,20.28,0.535,0.658,-40.43,0.269,0.0
+^GSPC (S&P 500),12.94,19.87,0.562,0.693,-33.92,0.329,0.0

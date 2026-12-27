@@ -1,0 +1,41 @@
+Ticker,Name,Sector,Vol-Adj Momentum,Selected,HRP Weight (%),HRP+VolTarget Weight (%)
+XLE,Energy Select Sector SPDR,Energy,27.1629,True,15.1617,15.1617
+PXE,Invesco Energy Exploration & Production,Energy,19.2513,True,9.8636,9.8636
+XLP,Consumer Staples Select Sector SPDR,Consumer Staples,17.7566,True,42.7813,42.7813
+BBH,VanEck Biotech,Health Care,16.9283,True,11.0764,11.0764
+XLV,Health Care Select Sector SPDR,Health Care,14.9773,True,21.117,21.117
+ICF,iShares Cohen & Steers REIT,Real Estate,14.2898,False,0.0,0.0
+REZ,iShares Residential Real Estate,Real Estate,13.5472,False,0.0,0.0
+PPH,VanEck Pharmaceutical,Health Care,12.212,False,0.0,0.0
+FCG,First Trust Natural Gas,Energy,11.3999,False,0.0,0.0
+IHF,iShares U.S. Healthcare Providers,Health Care,11.0817,False,0.0,0.0
+OIH,VanEck Oil Services,Energy,8.6857,False,0.0,0.0
+IYR,iShares U.S. Real Estate,Real Estate,7.6052,False,0.0,0.0
+XLB,Materials Select Sector SPDR,Materials,6.9762,False,0.0,0.0
+KIE,SPDR S&P Insurance,Financials,6.2457,False,0.0,0.0
+IYZ,iShares U.S. Telecommunications,Communication Services,5.4057,False,0.0,0.0
+IYT,iShares U.S. Transportation Average,Industrials,4.1347,False,0.0,0.0
+SMH,VanEck Semiconductor,Technology,4.0873,False,0.0,0.0
+PBJ,Invesco Food & Beverage,Consumer Staples,3.4741,False,0.0,0.0
+XLU,Utilities Select Sector SPDR,Utilities,2.9833,False,0.0,0.0
+XLK,Technology Select Sector SPDR,Technology,1.7614,False,0.0,0.0
+KBE,SPDR S&P Bank,Financials,1.5428,False,0.0,0.0
+XLI,Industrial Select Sector SPDR,Industrials,1.1928,False,0.0,0.0
+IAT,iShares U.S. Regional Banks,Financials,1.1213,False,0.0,0.0
+XLF,Financial Select Sector SPDR,Financials,1.0719,False,0.0,0.0
+XRT,SPDR S&P Retail,Consumer Discretionary,-0.2024,False,0.0,0.0
+IYG,iShares U.S. Financial Services,Financials,-1.1832,False,0.0,0.0
+KCE,SPDR S&P Capital Markets,Financials,-1.6756,False,0.0,0.0
+ITB,iShares U.S. Home Construction,Consumer Discretionary,-3.0202,False,0.0,0.0
+XHB,SPDR S&P Homebuilders,Consumer Discretionary,-3.7836,False,0.0,0.0
+PPA,Invesco Aerospace & Defense,Industrials,-4.0221,False,0.0,0.0
+IAI,iShares U.S. Broker-Dealers & Securities Exchanges,Financials,-5.1194,False,0.0,0.0
+XLY,Consumer Discretionary Select Sector SPDR,Consumer Discretionary,-5.3531,False,0.0,0.0
+GDX,VanEck Gold Miners,Materials,-6.4777,False,0.0,0.0
+IGV,iShares Expanded Tech-Software Sector,Technology,-6.9325,False,0.0,0.0
+IHI,iShares U.S. Medical Devices,Health Care,-7.9393,False,0.0,0.0
+PKB,Invesco Building & Construction,Industrials,-7.9678,False,0.0,0.0
+XME,SPDR S&P Metals & Mining,Materials,-9.4966,False,0.0,0.0
+WOOD,iShares Global Timber & Forestry,Materials,-10.7769,False,0.0,0.0
+IXP,iShares Global Comm Services,Communication Services,-11.8235,False,0.0,0.0
+REM,iShares Mortgage Real Estate,Real Estate,-20.1289,False,0.0,0.0

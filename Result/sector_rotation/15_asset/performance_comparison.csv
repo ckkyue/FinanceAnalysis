@@ -1,0 +1,25 @@
+Portfolio / Asset,CAGR (%),Ann Vol (%),Sharpe,Sortino,MDD (%),Calmar,Turnover (%/yr)
+Strategy (top-2 inv-vol) [monthly],13.16,17.78,0.616,0.849,-18.01,0.608,422.04
+Strategy + 20% EWMA vol target [monthly],12.01,16.98,0.577,0.784,-20.44,0.479,452.43
+Strategy + MMTH filter [monthly],8.07,12.72,0.439,0.461,-19.95,0.28,479.04
+Strategy + MMTH + 20% EWMA vol target [monthly],8.04,12.17,0.45,0.47,-17.82,0.307,486.49
+Strategy (top-2 inv-vol) [quarterly],12.82,19.28,0.567,0.737,-26.67,0.41,243.07
+Strategy + 20% EWMA vol target [quarterly],11.83,17.95,0.546,0.699,-26.67,0.368,248.71
+Strategy + MMTH filter [quarterly],7.55,14.58,0.367,0.336,-26.67,0.2,254.8
+Strategy + MMTH + 20% EWMA vol target [quarterly],7.34,14.05,0.361,0.326,-26.67,0.19,242.03
+^GSPC (S&P 500),12.94,19.87,0.562,0.693,-33.92,0.329,0.0
+XLC - Communication Services,13.08,22.42,0.527,0.697,-46.65,0.253,0.0
+XLY - Consumer Discretionary,10.38,24.52,0.404,0.537,-39.67,0.25,0.0
+XLP - Consumer Staples,8.43,16.1,0.397,0.527,-24.51,0.261,0.0
+XLE - Energy,13.88,32.7,0.471,0.604,-60.95,0.253,0.0
+XLF - Financials,11.54,23.73,0.453,0.577,-42.86,0.251,0.0
+XLV - Health Care,10.97,17.74,0.507,0.695,-28.4,0.317,0.0
+XLI - Industrials,12.59,21.77,0.516,0.671,-42.33,0.266,0.0
+XLB - Materials,9.22,22.36,0.373,0.506,-37.14,0.224,0.0
+XLRE - Real Estate,5.98,22.33,0.238,0.304,-38.82,0.137,0.0
+XLK - Technology,22.45,27.96,0.757,1.022,-33.56,0.631,0.0
+XLU - Utilities,8.33,20.95,0.344,0.451,-36.07,0.2,0.0
+GLD - Gold,13.29,18.54,0.605,0.787,-34.89,0.321,0.0
+TLT - Long-Term Treasury Bond,-3.61,16.18,-0.332,-0.512,-48.35,-0.111,0.0
+AAXJ - Asia ex-Japan Equity,6.65,22.72,0.265,0.362,-44.52,0.135,0.0
+VGK - Europe Equity,9.0,20.21,0.38,0.478,-37.13,0.207,0.0
