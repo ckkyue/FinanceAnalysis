@@ -21,7 +21,6 @@ FinanceAnalysis is a Python research toolkit for stock screening, market analysi
   - `mpf/` - MPF analysis script
   - `notebooks/` - research notebooks (and local notebook cache)
   - `mt5/` - MetaTrader source files
-  - `data/` - small shared research data files
   - `sector_rotation.py`, `helper_functions.py`, `pyfinviz_quote_patched.py` - shared modules
 - [Result/](Result/) - generated research outputs grouped by topic:
   - `sp500_regime/` - MMTH/MMFI and volatility-targeting outputs
@@ -33,6 +32,7 @@ FinanceAnalysis is a Python research toolkit for stock screening, market analysi
 - [Price data/](Price%20data/) - local cached market price data; **intentionally empty on GitHub**
 - [Fundamentals/](Fundamentals/) - local cached fundamentals/earnings data; **intentionally empty on GitHub**
 - [Constituents data/](Constituents%20data/) - index constituent data used by the screening scripts
+- [Reference data/](Reference%20data/) - static research/reference CSVs (Fama-French factors)
 - `core/`, `tests/`, `pyproject.toml` - local-only OOP refactor files; intentionally ignored and not committed
 - [LICENSE](LICENSE), [requirements.txt](requirements.txt)
 
