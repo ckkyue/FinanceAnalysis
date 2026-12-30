@@ -68,6 +68,10 @@ pip-delete-this-directory.txt
 /Result/stock_screening/
 /Result/backtest_stock_screening/
 /Program/notebooks/cache/
+/Constituents data/
+/Result/constituents/
+/Program/constituents/*.xlsx
+/Program/constituents/*.xlsm
 
 # ============================================================
 # Local notes / working files

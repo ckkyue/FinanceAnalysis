@@ -613,7 +613,7 @@ def _get_hkex_tickers(base_path, all_stocks):
         hkex_df = pd.read_excel(os.path.join(base_path, "ListOfSecurities.xlsx"), skiprows=2)
         tickers = hkex_df.loc[hkex_df["Category"] == "Equity", "Stock Code"].apply(lambda x: f"{int(x):04d}.HK").tolist()
     else:
-        hsi_df = pd.read_csv(os.path.join(base_path, "constituents-hsi.csv"))
+        hsi_df = pd.read_csv(os.path.join(base_path, "hsi_constituents.csv"))
         tickers = hsi_df["Symbol"].tolist()
     return sorted(tickers)
 

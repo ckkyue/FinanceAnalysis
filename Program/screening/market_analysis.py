@@ -223,7 +223,7 @@ def main():
     hk_sector_stocks = {}
 
     # Load the HSI sectors data from CSV file
-    hsi_sectors_df = pd.read_csv("Program/data/hsi_sectors.csv")
+    hsi_sectors_df = pd.read_csv("Constituents data/hsi_sectors.csv")
 
     # Build HK sector info and stock lists
     for us_sector, us_sector_excel_name in us_sector_excel_dict.items():
