@@ -541,19 +541,24 @@ def get_fundamentals(stock, end_date, current_date, columns=["EPS past 3/5Y", "E
             past_dates_quarter = {str(i): dates[i] if i < len(dates) else None for i in [1, 2, 3]}
             
             # Get the earnings per share (EPS) values
-            EPS_thisQ = df.loc[closest_date, "eps-basic-net-earnings-per-share"]
-            EPS_last3Q = df.loc[past_dates_quarter["3"], "eps-basic-net-earnings-per-share"] if past_dates_quarter["3"] is not None else "N/A"
+            eps_col = (
+                "eps-earnings-per-share-diluted"
+                if "eps-earnings-per-share-diluted" in df.columns
+                else "eps-basic-net-earnings-per-share"
+            )
+            EPS_thisQ = df.loc[closest_date, eps_col]
+            EPS_last3Q = df.loc[past_dates_quarter["3"], eps_col] if past_dates_quarter["3"] is not None else "N/A"
 
             try:
-                EPS_thisY = df.loc[closest_date : past_dates_annual["1"], "eps-basic-net-earnings-per-share"].sum()
+                EPS_thisY = df.loc[closest_date : past_dates_annual["1"], eps_col].sum()
             except Exception:
                 EPS_thisY = "N/A"
             try:
-                EPS_last5Y = df.loc[past_dates_annual["5"] : past_dates_annual["6"], "eps-basic-net-earnings-per-share"].sum()
+                EPS_last5Y = df.loc[past_dates_annual["5"] : past_dates_annual["6"], eps_col].sum()
             except Exception:
                 EPS_last5Y = "N/A"
             try:
-                EPS_lastY = df.loc[past_dates_annual["1"] : past_dates_annual["2"], "eps-basic-net-earnings-per-share"].sum()
+                EPS_lastY = df.loc[past_dates_annual["1"] : past_dates_annual["2"], eps_col].sum()
             except Exception:
                 EPS_lastY = "N/A"
 
@@ -563,7 +568,11 @@ def get_fundamentals(stock, end_date, current_date, columns=["EPS past 3/5Y", "E
             EPS_QoQ_growth_csv = round((EPS_thisQ - EPS_last3Q) / np.abs(EPS_last3Q) * 100, 2) if EPS_thisQ != "N/A" and EPS_last3Q != "N/A" and EPS_last3Q != 0 else "N/A"
             
             # Get the ROE
-            ROE_csv = round(df.loc[closest_date, "roe"], 2)
+            ROE_csv = (
+                round(df.loc[closest_date, "roe"], 2)
+                if "roe" in df.columns and pd.notna(df.loc[closest_date, "roe"])
+                else "N/A"
+            )
 
         else:
             EPS_past5Y_growth_csv = EPS_thisY_growth_csv = EPS_QoQ_growth_csv = ROE_csv = None

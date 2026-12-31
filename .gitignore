@@ -70,6 +70,7 @@ pip-delete-this-directory.txt
 /Program/notebooks/cache/
 /Constituents data/
 /Result/constituents/
+/Result/momentum/
 /Program/constituents/*.xlsx
 /Program/constituents/*.xlsm
 

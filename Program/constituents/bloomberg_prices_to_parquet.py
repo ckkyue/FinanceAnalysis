@@ -1,4 +1,4 @@
-"""Extract Bloomberg BDH dead-stock prices from the two xlsm workbooks into parquet.
+"""Extract Bloomberg BDH dead-stock and missing-stock prices from xlsm workbooks into parquet.
 
 Output: Price data/parquet_bloomberg/<ISIN or Bloomberg name>_<last date>.parquet
 Schema: DatetimeIndex Date; columns Close, Total Return, Volume.
@@ -15,19 +15,27 @@ ROOT = Path(__file__).resolve().parents[2]
 INPUT_FILES = [
     ROOT / "Constituents data" / "sp1500_dead_stocks_2015.xlsm",
     ROOT / "Constituents data" / "sp1500_dead_stocks_pre2015.xlsm",
+    ROOT / "Constituents data" / "sp1500_dead_stocks_missing.xlsm",
 ]
 DEAD_CSV = ROOT / "Result" / "constituents" / "sp1500_dead_stocks.csv"
+MISSING_CSV = ROOT / "Result" / "constituents" / "sp1500_dead_stocks_missing.csv"
 OUTPUT_DIR = ROOT / "Price data" / "parquet_bloomberg"
 
 
 def load_security_map() -> dict[str, dict[str, str]]:
     """Map Bloomberg Name in the workbooks to Ticker and ISIN."""
-    dead = pd.read_csv(DEAD_CSV, dtype=str).fillna("")
     out: dict[str, dict[str, str]] = {}
-    for _, row in dead.iterrows():
-        bbg = row["Bloomberg Name"].strip()
-        if bbg:
-            out[bbg] = {"Ticker": row["Ticker"].strip(), "ISIN": row["ISIN"].strip()}
+    for csv_path in (DEAD_CSV, MISSING_CSV):
+        if not csv_path.exists():
+            continue
+        df = pd.read_csv(csv_path, dtype=str).fillna("")
+        for _, row in df.iterrows():
+            bbg = row.get("Bloomberg Name", "").strip()
+            if bbg:
+                out[bbg] = {
+                    "Ticker": row.get("Ticker", "").strip(),
+                    "ISIN": row.get("ISIN", "").strip(),
+                }
     return out
 
 

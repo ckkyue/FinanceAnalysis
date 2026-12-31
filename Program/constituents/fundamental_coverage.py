@@ -1,9 +1,9 @@
 """Check fundamentals-file coverage for the SP1500 universe.
 
 Examples:
-    python Program/momentum/fundamental_coverage.py 2020
-    python Program/momentum/fundamental_coverage.py --year 2015
-    python Program/momentum/fundamental_coverage.py --year 2020 --single-year
+    python Program/constituents/fundamental_coverage.py 2020
+    python Program/constituents/fundamental_coverage.py --year 2015
+    python Program/constituents/fundamental_coverage.py --year 2020 --single-year
 
 Default (no arguments) uses the 2015-onward SP1500 universe.
 Coverage is based on existence of `Fundamentals/<TICKER>_fundamentals_*.csv`.
@@ -44,9 +44,12 @@ def match_fundamental_keys(ticker: str, fund_tickers: set[str]) -> set[str]:
     """Return matching fundamentals ticker keys, trying common ticker variants."""
     raw = ticker.strip()
     norm = dm.normalize_ticker(ticker)
+    dotted = raw.replace("/", ".")
     candidates = {
         raw,
         norm,
+        dotted,
+        dotted.replace(".", "-"),
         raw.replace(".", "-"),
         raw.replace("/", "-"),
         raw.replace(".", "-").replace("/", "-"),
