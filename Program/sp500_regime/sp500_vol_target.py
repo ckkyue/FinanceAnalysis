@@ -53,6 +53,7 @@ RESULT_DIR = "Result/sp500_regime"
 OUTPUT_RESULTS = f"{RESULT_DIR}/sp500_vol_target_results.csv"
 OUTPUT_GRID = f"{RESULT_DIR}/sp500_vol_target_grid.csv"
 OUTPUT_FIG = f"{RESULT_DIR}/sp500_vol_target_nav.png"
+OUTPUT_LEVERAGE = f"{RESULT_DIR}/sp500_vol_target_leverage.csv"
 
 TICKER = "^GSPC"
 TRADING_DAYS = 252
@@ -284,7 +285,6 @@ def main() -> None:
                 res, Target_Vol=target, Max_Scale=cap_label,
             ))
     lev = pd.DataFrame(lev_rows)
-    OUTPUT_LEVERAGE = f"{RESULT_DIR}/sp500_vol_target_leverage.csv"
     lev.to_csv(OUTPUT_LEVERAGE, index=False)
     print("\n=== Leverage comparison (EWMA, financing cost 5% on borrowed exposure) ===")
     print(lev[lev["Target_Vol"] == EWMA_TARGET].to_string(index=False))

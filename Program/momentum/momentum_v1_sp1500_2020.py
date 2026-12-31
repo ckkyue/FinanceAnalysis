@@ -39,7 +39,7 @@ sys.path.insert(0, str(ROOT / "Program" / "momentum"))
 import sp1500_dead_stocks as dead_mod  # noqa: E402
 import momentum_12_1 as base  # noqa: E402
 import minervini_sp1500 as msp  # noqa: E402
-import momentum_hrp5_eps as mhe  # noqa: E402
+import momentum_hrp5_eps_2020 as mhe  # noqa: E402
 import fundamental_coverage as fc  # noqa: E402
 import results_store as store  # noqa: E402
 
@@ -669,9 +669,9 @@ def main() -> None:
             old_eq.index.name = "Date"
             old_eq.to_csv(monthly_equity_file)
 
-    # Upsert metrics/holdings (helper regenerates performance.png from monthly equity file).
+    # Upsert metrics/holdings (helper regenerates monthly_performance.png from monthly equity file).
     store.upsert_results(metrics, None, holdings_df)
-    daily_eq_path = store.OUT_DIR / "momentum_v1_2020_daily_equity.csv"
+    daily_eq_path = store.OUT_DIR / "momentum_v1_sp1500_2020_daily_equity.csv"
     equity_df.to_csv(daily_eq_path, index_label="Date")
 
     # Dedicated daily 2-panel plot for Momentum-v1 variants.
@@ -690,7 +690,7 @@ def main() -> None:
     ax2.set_ylabel("Drawdown")
     ax2.grid(alpha=0.25)
     fig.tight_layout()
-    fig_path = store.OUT_DIR / "momentum_v1_2020.png"
+    fig_path = store.OUT_DIR / "momentum_v1_sp1500_2020.png"
     fig.savefig(fig_path, dpi=150)
     plt.close(fig)
     print(f"Saved daily equity to {daily_eq_path}; chart={fig_path}")

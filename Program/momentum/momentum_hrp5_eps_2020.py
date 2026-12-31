@@ -1,8 +1,8 @@
 """2020+ SP1500 momentum 12-1 top 10% + technical + EPS growth -> HRP 5 groups.
 
 At each monthly rebalance (point-in-time SP1500, no ADV filter):
-  1. Eligible: finite 12-1 momentum, Close > SMA50 > SMA200, and
-     EPS_thisY_growth >= 0 (trailing 4 quarters vs prior 4 quarters, using the
+  1. Eligible: finite 12-1 momentum, Close > SMA50 > SMA200,
+     market cap > $1B, and EPS_thisY_growth >= 0 (trailing 4 quarters vs prior 4 quarters, using the
      latest Fundamentals file with a 45-day reporting lag).
   2. Top 10% by 12-1 momentum among eligible names.
   3. Ward-linkage HRP clustering into 5 groups on 252-day daily-return
@@ -25,7 +25,7 @@ sys.path.insert(0, str(ROOT / "Program" / "constituents"))
 sys.path.insert(0, str(ROOT / "Program" / "momentum"))
 import sp1500_dead_stocks as dead_mod  # noqa: E402
 import momentum_12_1 as base  # noqa: E402
-import momentum_hrp5 as hrp  # noqa: E402
+import momentum_hrp5_adv as hrp  # noqa: E402
 import minervini_sp1500 as msp  # noqa: E402
 import fundamental_coverage as fc  # noqa: E402
 import results_store as store  # noqa: E402
@@ -82,14 +82,17 @@ def load_fundamentals_for_screen(meta: dict, fund_files: dict[str, list[tuple[st
                     if "Date" not in df.columns:
                         continue
                     dates = pd.to_datetime(df["Date"], errors="coerce")
-                    if "eps-basic-net-earnings-per-share" in df.columns:
-                        eps = pd.to_numeric(df["eps-basic-net-earnings-per-share"], errors="coerce")
+                    for eps_col in ("eps-earnings-per-share-diluted", "eps-basic-net-earnings-per-share"):
+                        if eps_col not in df.columns:
+                            continue
+                        eps = pd.to_numeric(df[eps_col], errors="coerce")
                         valid = dates.notna() & eps.notna()
                         if valid.any():
                             s = pd.Series(eps[valid].to_numpy(), index=pd.DatetimeIndex(dates[valid]))
                             s = s[~s.index.duplicated(keep="last")].sort_index()
                             if len(s):
                                 eps_out[key] = s
+                                break
                     if "shares-outstanding" in df.columns:
                         shares = pd.to_numeric(df["shares-outstanding"], errors="coerce")
                         valid = dates.notna() & shares.notna() & (shares > 0)
@@ -130,6 +133,21 @@ def shares_at(s: pd.Series | None, t: pd.Timestamp) -> float:
     if hist.empty:
         return np.nan
     return float(hist.iloc[-1])
+
+
+def eps_qoq_growth_at(s: pd.Series | None, t: pd.Timestamp) -> float:
+    """Return latest-quarter EPS growth vs the immediately preceding quarter."""
+    if s is None:
+        return np.nan
+    cutoff = t - pd.Timedelta(days=FUND_LAG_DAYS)
+    hist = s.loc[:cutoff]
+    if len(hist) < 2:
+        return np.nan
+    this_q = float(hist.iloc[-1])
+    prev_q = float(hist.iloc[-2])
+    if not np.isfinite(this_q) or not np.isfinite(prev_q) or prev_q == 0:
+        return np.nan
+    return (this_q - prev_q) / abs(prev_q)
 
 
 def main() -> None:

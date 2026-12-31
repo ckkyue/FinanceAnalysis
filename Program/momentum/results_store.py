@@ -11,7 +11,7 @@ METRICS_FILE = OUT_DIR / "metrics.csv"
 EQUITY_FILE = OUT_DIR / "equity_curves.csv"
 HOLDINGS_FILE = OUT_DIR / "holdings.csv"
 DIAGNOSTICS_FILE = OUT_DIR / "data_diagnostics.csv"
-FIGURE_FILE = OUT_DIR / "performance.png"
+FIGURE_FILE = OUT_DIR / "monthly_performance.png"
 
 HOLDING_COLS = [
     "Strategy", "Side", "Ticker", "Bloomberg Name", "Company Name",

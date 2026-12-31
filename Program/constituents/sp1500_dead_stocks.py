@@ -25,8 +25,9 @@ Ticker note:
 
 Output:
     Result/constituents/sp1500_dead_stocks.csv
-    Result/constituents/sp1500_dead_stocks_2015.csv  (Last Seen >= 2015)
+    Result/constituents/sp1500_dead_stocks_since_2015.csv  (Last Seen >= 2015)
     Result/constituents/sp1500_dead_stocks_missing.csv
+    Result/constituents/sp1500_fundamentals_missing.csv
     One row per unique dead security, with latest identifiers and snapshot span.
 """
 
@@ -40,15 +41,20 @@ ROOT = Path(__file__).resolve().parents[2]
 INPUT_FILE = ROOT / "Constituents data" / "sp1500_constituents.xlsx"
 OUTPUT_DIR = ROOT / "Result" / "constituents"
 OUTPUT_FILE = OUTPUT_DIR / "sp1500_dead_stocks.csv"
-OUTPUT_FILE_2015 = OUTPUT_DIR / "sp1500_dead_stocks_2015.csv"
+OUTPUT_FILE_SINCE_2015 = OUTPUT_DIR / "sp1500_dead_stocks_since_2015.csv"
 PARQUET_DIR = ROOT / "Price data" / "parquet"
 PARQUET_BLOOMBERG_DIR = ROOT / "Price data" / "parquet_bloomberg"
+FUNDAMENTALS_DIR = ROOT / "Fundamentals"
 MISSING_FILE = OUTPUT_DIR / "sp1500_dead_stocks_missing.csv"
+MISSING_XLSX = ROOT / "Program" / "constituents" / "sp1500_dead_stocks_missing.xlsx"
+FUNDAMENTALS_MISSING_FILE = OUTPUT_DIR / "sp1500_fundamentals_missing.csv"
 SINCE_YEAR = 2015
 MIN_PRICE_ROWS = 2  # files with 1 row are treated as incomplete
+MAX_LOW_PARQUET_ROWS = 2  # scan all parquet files at or below this row count
 
 BLOCK_COLS = ["Ticker", "Bloomberg Name", "Company Name", "ISIN"]
 PARQUET_FILE_RE = re.compile(r"^(.+)_(\d{4}-\d{2}-\d{2})(?:_max)?(?:_[^_]+)?\.parquet$")
+FUNDAMENTAL_FILE_RE = re.compile(r"^(.+)_fundamentals_(\d{4}-\d{2}-\d{2})\.csv$")
 
 
 def clean_text(value) -> str:
@@ -171,8 +177,102 @@ def build_parquet_index(directory: Path) -> dict[str, tuple[Path, int]]:
     return index
 
 
-def check_missing_prices(dead: pd.DataFrame) -> pd.DataFrame:
-    """Compare the dead-stock CSV against both parquet stores."""
+def scan_low_row_parquet_files() -> list[dict]:
+    """List all parquet files at or below MAX_LOW_PARQUET_ROWS in both stores."""
+    rows: list[dict] = []
+    for directory in (PARQUET_DIR, PARQUET_BLOOMBERG_DIR):
+        if not directory.exists():
+            continue
+        is_original = directory == PARQUET_DIR
+        for filename in sorted(os.listdir(directory)):
+            if not filename.endswith(".parquet"):
+                continue
+            match = PARQUET_FILE_RE.match(filename)
+            if not match:
+                continue
+            n_rows = parquet_row_count(directory / filename)
+            if n_rows > MAX_LOW_PARQUET_ROWS:
+                continue
+            if n_rows == 0:
+                status = "parquet_empty"
+            elif n_rows == 1:
+                status = "parquet_one_row"
+            else:
+                status = "parquet_two_rows"
+            rows.append({
+                "Ticker": match.group(1),
+                "Bloomberg Name": "",
+                "Company Name": "",
+                "ISIN": "",
+                "First Seen": "",
+                "Last Seen": "",
+                "Snapshots": 0,
+                "Status": status,
+                "Original Rows": n_rows if is_original else 0,
+                "Bloomberg Rows": 0 if is_original else n_rows,
+                "Original File": filename if is_original else "",
+                "Bloomberg File": "" if is_original else filename,
+            })
+    return rows
+
+
+def write_missing_xlsx(report: pd.DataFrame) -> None:
+    """Keep Program/constituents/sp1500_dead_stocks_missing.xlsx in sync."""
+    try:
+        from openpyxl import Workbook
+        from openpyxl.styles import Font
+    except Exception as exc:
+        print(f"Skipping missing xlsx update ({exc})")
+        return
+
+    cols = [
+        "Bloomberg Name", "Ticker", "Company Name", "ISIN", "First Seen", "Last Seen",
+        "Snapshots", "Status", "Original Rows", "Bloomberg Rows", "Original File", "Bloomberg File",
+    ]
+    wb = Workbook()
+    ws = wb.active
+    assert ws is not None
+    ws.title = "Dead Stocks"
+    ws.freeze_panes = "A2"
+    ws.append(cols)
+    for cell in ws[1]:
+        cell.font = Font(bold=True)
+    for rec in report.to_dict("records"):
+        ws.append([
+            "" if pd.isna(rec.get(col)) else rec.get(col)
+            for col in cols
+        ])
+    widths = {"A": 21.8, "B": 10.8, "C": 34.6, "D": 17.8, "E": 11.8, "G": 10.8, "H": 16.0}
+    for col, width in widths.items():
+        ws.column_dimensions[col].width = width
+    MISSING_XLSX.parent.mkdir(parents=True, exist_ok=True)
+    wb.save(MISSING_XLSX)
+
+
+def build_snapshot_ticker_lookup(snaps: pd.DataFrame) -> dict[str, dict]:
+    """Map normalized ticker -> latest snapshot metadata from the original constituent workbook."""
+    lookup: dict[str, dict] = {}
+    for _, group in snaps.groupby("security_key", sort=False):
+        group = group.sort_values("snapshot_date")
+        rec = {
+            "Bloomberg Name": last_nonempty(group["Bloomberg Name"]),
+            "Company Name": last_nonempty(group["Company Name"]),
+            "ISIN": last_nonempty(group["ISIN"]),
+            "First Seen": group["snapshot_date"].min().date().isoformat(),
+            "Last Seen": group["snapshot_date"].max().date().isoformat(),
+            "Snapshots": int(group["snapshot_date"].nunique()),
+        }
+        tickers = group["Ticker"].dropna().astype(str).str.strip()
+        for ticker in set(t for t in tickers if t):
+            norm = normalize_ticker(ticker)
+            existing = lookup.get(norm)
+            if existing is None or rec["Last Seen"] > existing["Last Seen"]:
+                lookup[norm] = rec
+    return lookup
+
+
+def check_missing_prices(dead: pd.DataFrame, snaps: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Compare the dead-stock CSV and all low-row parquet files against price data."""
     original = build_parquet_index(PARQUET_DIR)
     bloomberg = build_parquet_index(PARQUET_BLOOMBERG_DIR)
     record_cols = list(dead.columns)
@@ -205,25 +305,148 @@ def check_missing_prices(dead: pd.DataFrame) -> pd.DataFrame:
         })
         rows.append(rec)
 
+    all_cols = record_cols + ["Status", "Original Rows", "Bloomberg Rows", "Original File", "Bloomberg File"]
     if rows:
-        report = pd.DataFrame(rows)
-        report = report[record_cols + ["Status", "Original Rows", "Bloomberg Rows", "Original File", "Bloomberg File"]]
-        report = report.sort_values(["Status", "Ticker"]).reset_index(drop=True)
+        dead_report = pd.DataFrame(rows)[all_cols]
+        dead_report = dead_report.sort_values(["Status", "Ticker"]).reset_index(drop=True)
     else:
-        report = pd.DataFrame(columns=record_cols + ["Status", "Original Rows", "Bloomberg Rows", "Original File", "Bloomberg File"])
+        dead_report = pd.DataFrame(columns=all_cols)
+
+    existing_files = set()
+    if not dead_report.empty:
+        for col in ("Original File", "Bloomberg File"):
+            existing_files.update(
+                str(value) for value in dead_report[col].dropna() if str(value).strip()
+            )
+
+    low_row_rows = []
+    lookup = build_snapshot_ticker_lookup(snaps) if snaps is not None else {}
+    for rec in scan_low_row_parquet_files():
+        files = {rec["Original File"], rec["Bloomberg File"]} - {""}
+        if files & existing_files:
+            continue
+        meta = lookup.get(normalize_ticker(str(rec["Ticker"])))
+        if meta:
+            rec.update(meta)
+            bbg_entry = bloomberg.get(bloomberg_file_key(pd.Series(meta)))
+            if bbg_entry and bbg_entry[1] >= MIN_PRICE_ROWS:
+                continue
+        low_row_rows.append(rec)
+
+    if low_row_rows:
+        report = pd.concat([dead_report, pd.DataFrame(low_row_rows)[all_cols]], ignore_index=True)
+    else:
+        report = dead_report
+    if not report.empty:
+        report = report.sort_values(["Status", "Ticker"]).reset_index(drop=True)
     report.to_csv(MISSING_FILE, index=False)
+    write_missing_xlsx(report)
 
     n_one_row = int((report["Status"] == "one_row_only").sum()) if not report.empty else 0
     n_missing = int((report["Status"] == "missing").sum()) if not report.empty else 0
+    n_parquet_low = int(report["Status"].astype(str).str.startswith("parquet_").sum()) if not report.empty else 0
+    matched_low = sum(1 for r in low_row_rows if str(r.get("Bloomberg Name", "")).strip())
     print(f"Dead stocks checked: {len(dead):,}")
     print(f"Available in Price data/parquet (>={MIN_PRICE_ROWS} rows): {valid_original:,}")
     print(f"Available in Price data/parquet_bloomberg (>={MIN_PRICE_ROWS} rows): {valid_bloomberg:,}")
-    print(f"Still missing price data: {len(report):,} "
-          f"(missing={n_missing:,}, one-row-only={n_one_row:,})")
+    print(f"Still missing / low-row price data: {len(report):,} "
+          f"(missing={n_missing:,}, dead-one-row={n_one_row:,}, parquet-low-row={n_parquet_low:,})")
+    print(f"Low-row parquet files matched to SP1500 Bloomberg Name: {matched_low:,}/{len(low_row_rows):,}")
     print(f"Saved: {MISSING_FILE}")
+    print(f"Saved: {MISSING_XLSX}")
     if not report.empty:
-        print(report[["Ticker", "Bloomberg Name", "Status", "Original Rows", "Bloomberg Rows"]].to_string(index=False))
+        print(report.groupby("Status").size().to_string())
     return report
+
+
+def build_fundamental_tickers() -> dict[str, list[str]]:
+    """Map fundamentals ticker prefix -> available file dates."""
+    tickers: dict[str, list[str]] = {}
+    if not FUNDAMENTALS_DIR.exists():
+        return tickers
+    for filename in os.listdir(FUNDAMENTALS_DIR):
+        match = FUNDAMENTAL_FILE_RE.match(filename)
+        if match:
+            ticker, file_date = match.group(1), match.group(2)
+            tickers.setdefault(ticker, []).append(file_date)
+    return tickers
+
+
+def fundamental_match_keys(ticker: str) -> set[str]:
+    """Return ticker spellings that may identify a Fundamentals file."""
+    raw = ticker.strip()
+    if not raw:
+        return set()
+    norm = normalize_ticker(raw)
+    dotted = raw.replace("/", ".")
+    return {
+        raw,
+        norm,
+        dotted,
+        dotted.replace(".", "-"),
+        raw.replace(".", "-"),
+        raw.replace("/", "-"),
+        raw.replace(".", "-").replace("/", "-"),
+    }
+
+
+def check_fundamental_coverage(df: pd.DataFrame, dead: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Report unique historical SP1500 securities without a Fundamentals file."""
+    fund = build_fundamental_tickers()
+    fund_tickers = set(fund)
+    n_files = sum(len(dates) for dates in fund.values())
+    print(f"Fundamentals/ : {n_files:,} files, {len(fund_tickers):,} unique tickers")
+
+    total = int(df["security_key"].nunique())
+    covered = 0
+    rows = []
+    dead_tickers = set()
+    if dead is not None and not dead.empty:
+        dead_tickers = set(dead["Ticker"].astype(str).map(normalize_ticker))
+    split = {"dead": [0, 0], "live": [0, 0]}
+
+    for _, group in df.groupby("security_key", sort=False):
+        hits = set()
+        tickers = [
+            ticker for ticker in group["Ticker"].dropna().astype(str).str.strip()
+            if ticker
+        ]
+        for ticker in tickers:
+            hits |= fundamental_match_keys(ticker) & fund_tickers
+        is_dead = bool(dead_tickers) and bool(tickers) and all(
+            normalize_ticker(ticker) in dead_tickers for ticker in tickers
+        )
+        bucket = split["dead"] if is_dead else split["live"]
+        bucket[0] += 1
+        if hits:
+            covered += 1
+            bucket[1] += 1
+            continue
+        rows.append({
+            "Ticker": last_nonempty(group["Ticker"]),
+            "Bloomberg Name": last_nonempty(group["Bloomberg Name"]),
+            "Company Name": last_nonempty(group["Company Name"]),
+            "ISIN": last_nonempty(group["ISIN"]),
+            "First Seen": group["snapshot_date"].min().date().isoformat(),
+            "Last Seen": group["snapshot_date"].max().date().isoformat(),
+            "Snapshots": int(group["snapshot_date"].nunique()),
+        })
+
+    out = pd.DataFrame(rows)
+    if not out.empty:
+        out = out.sort_values("Ticker").reset_index(drop=True)
+    out.to_csv(FUNDAMENTALS_MISSING_FILE, index=False)
+
+    coverage = covered / total if total else float("nan")
+    print(f"Unique historical SP1500 securities (non-duplicated): {total:,}")
+    print(f"With Fundamentals files: {covered:,} ({coverage:.1%})")
+    print(f"Not yet covered: {len(out):,} ({(1 - coverage) if total else float('nan'):.1%})")
+    for label in ("dead", "live"):
+        n_total, n_covered = split[label]
+        cov = n_covered / n_total if n_total else float("nan")
+        print(f"  {label}: {n_covered:,}/{n_total:,} covered ({cov:.1%})")
+    print(f"Saved: {FUNDAMENTALS_MISSING_FILE}")
+    return out
 
 
 def main() -> None:
@@ -263,8 +486,9 @@ def main() -> None:
         out_2015 = out_2015.sort_values("Ticker").reset_index(drop=True)
     else:
         out_2015 = out.copy()
-    out_2015.to_csv(OUTPUT_FILE_2015, index=False)
-    check_missing_prices(out)
+    out_2015.to_csv(OUTPUT_FILE_SINCE_2015, index=False)
+    check_missing_prices(out, df)
+    check_fundamental_coverage(df, out)
 
     dates = sorted(df["snapshot_date"].unique())
     print(f"Snapshots: {len(dates)} "
@@ -274,7 +498,7 @@ def main() -> None:
     print(f"Dead securities (no downloaded price data): {len(out):,}")
     print(f"Dead securities with Last Seen >= {SINCE_YEAR}: {len(out_2015):,}")
     print(f"Saved: {OUTPUT_FILE}")
-    print(f"Saved: {OUTPUT_FILE_2015}")
+    print(f"Saved: {OUTPUT_FILE_SINCE_2015}")
     if not out.empty:
         print(out.head(5).to_string(index=False))
 

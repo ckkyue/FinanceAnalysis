@@ -27,14 +27,14 @@ Outputs in "Result/sp500_regime/":
 - sp500_mmth_threshold_grid.csv
 - sp500_mmth_significance.csv
 - sp500_mmth_oos.csv
-- sp500_mmth_defensive_variant.csv
-- sp500_mmth_defensive_nav.png
-- sp500_mmth_defensive_basket_variant.csv
-- sp500_mmth_defensive_basket_nav.png
+- sp500_mmth_defensive_usmv_variant.csv  (defensive USMV variant)
+- sp500_mmth_defensive_usmv_nav.png
+- sp500_mmth_defensive_xlp_xlu_xlv_variant.csv  (equal-weight XLP/XLU/XLV basket)
+- sp500_mmth_defensive_xlp_xlu_xlv_nav.png
 - sp500_mmth_nav.png
 
 Run:
-    MPLBACKEND=Agg ~/.venv/jupyter/bin/python Program/sp500_regime/sp500_mmth_test.py
+    MPLBACKEND=Agg ~/.venv/jupyter/bin/python Program/sp500_regime/sp500_mmth_backtest.py
 """
 
 # ==============================================================================
@@ -71,10 +71,10 @@ OUTPUT_RESULTS = f"{RESULT_DIR}/sp500_mmth_results.csv"
 OUTPUT_GRID = f"{RESULT_DIR}/sp500_mmth_threshold_grid.csv"
 OUTPUT_SIG = f"{RESULT_DIR}/sp500_mmth_significance.csv"
 OUTPUT_OOS = f"{RESULT_DIR}/sp500_mmth_oos.csv"
-OUTPUT_DEFENSIVE = f"{RESULT_DIR}/sp500_mmth_defensive_variant.csv"
-OUTPUT_DEFENSIVE_FIG = f"{RESULT_DIR}/sp500_mmth_defensive_nav.png"
-OUTPUT_DEFENSIVE_BASKET = f"{RESULT_DIR}/sp500_mmth_defensive_basket_variant.csv"
-OUTPUT_DEFENSIVE_BASKET_FIG = f"{RESULT_DIR}/sp500_mmth_defensive_basket_nav.png"
+OUTPUT_DEFENSIVE = f"{RESULT_DIR}/sp500_mmth_defensive_usmv_variant.csv"
+OUTPUT_DEFENSIVE_FIG = f"{RESULT_DIR}/sp500_mmth_defensive_usmv_nav.png"
+OUTPUT_DEFENSIVE_BASKET = f"{RESULT_DIR}/sp500_mmth_defensive_xlp_xlu_xlv_variant.csv"
+OUTPUT_DEFENSIVE_BASKET_FIG = f"{RESULT_DIR}/sp500_mmth_defensive_xlp_xlu_xlv_nav.png"
 OUTPUT_FIG = f"{RESULT_DIR}/sp500_mmth_nav.png"
 
 TICKER = "^GSPC"
